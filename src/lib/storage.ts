@@ -3,6 +3,8 @@
 // Trang nào dùng cũng `await storeReady()` một lần ở đầu <script>.
 // Lần đầu chạy sẽ gộp dữ liệu cũ còn kẹt trong localStorage lên server (dedupe, gọi lại vô hại).
 
+import { u } from "./url";
+
 let cache: Record<string, any> = {};
 let hydrating: Promise<void> | null = null;
 
@@ -17,7 +19,7 @@ export function storeReady(): Promise<void> {
 
 function push(op: object): void {
   storeReady().then(() =>
-    fetch("/api/store", {
+    fetch(u("/api/store"), {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify(op),
@@ -33,7 +35,7 @@ function push(op: object): void {
 async function hydrate(): Promise<void> {
   let server: Record<string, any> = {};
   try {
-    const r = await fetch("/api/store");
+    const r = await fetch(u("/api/store"));
     if (!r.ok) throw new Error("GET " + r.status);
     const raw = (await r.json()) as Record<string, string>;
     for (const [k, v] of Object.entries(raw)) {
@@ -80,7 +82,7 @@ async function hydrate(): Promise<void> {
 
 function pushMerge(key: string, entries: any[]): void {
   storeReady().then(() =>
-    fetch("/api/store", {
+    fetch(u("/api/store"), {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ op: "merge", key, entries }),
@@ -91,7 +93,7 @@ function pushMerge(key: string, entries: any[]): void {
 
 function pushPutDirect(key: string, raw: string): void {
   storeReady().then(() =>
-    fetch("/api/store", {
+    fetch(u("/api/store"), {
       method: "PUT",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ key, value: raw }),

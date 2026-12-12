@@ -1,4 +1,5 @@
 ---
+import { u } from "../lib/url";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import DharmaWheel from "../components/icons/DharmaWheel.astro";
 import ArticleCard from "../components/cards/ArticleCard.astro";
@@ -53,7 +54,7 @@ const latestMedia = allMedia.slice(0, 2);
 				)
 			}
 			<footer class="section-footer">
-				<a href="/bai-viet" class="btn btn-ghost">
+				<a href={u("/bai-viet")} class="btn btn-ghost">
 					Xem tất cả bài viết →
 				</a>
 			</footer>
@@ -78,7 +79,7 @@ const latestMedia = allMedia.slice(0, 2);
 				)
 			}
 			<footer class="section-footer text-center">
-				<a href="/sach" class="btn btn-primary"> Vào thư viện sách </a>
+				<a href={u("/sach")} class="btn btn-primary"> Vào thư viện sách </a>
 			</footer>
 		</div>
 	</section>
@@ -101,7 +102,7 @@ const latestMedia = allMedia.slice(0, 2);
 				)
 			}
 			<footer class="section-footer">
-				<a href="/media" class="btn btn-ghost">
+				<a href={u("/media")} class="btn btn-ghost">
 					Xem tất cả pháp thoại →
 				</a>
 			</footer>

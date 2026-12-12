@@ -1,4 +1,5 @@
 ---
+import { u } from "../../lib/url";
 const year = new Date().getFullYear();
 ---
 
@@ -14,11 +15,11 @@ const year = new Date().getFullYear();
 
         <!-- Footer Links -->
         <nav class="footer-nav">
-            <a href="/bai-viet">Bài Viết</a>
+            <a href={u("/bai-viet")}>Bài Viết</a>
             <span class="divider">•</span>
-            <a href="/sach">Sách</a>
+            <a href={u("/sach")}>Sách</a>
             <span class="divider">•</span>
-            <a href="/media">Pháp Thoại</a>
+            <a href={u("/media")}>Pháp Thoại</a>
         </nav>
     </div>
 </footer>

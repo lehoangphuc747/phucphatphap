@@ -1,4 +1,5 @@
 ---
+import { u } from "../../lib/url";
 import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import FloatingActions from "../../components/common/FloatingActions.astro";
@@ -86,7 +87,7 @@ const formattedDate = date.toLocaleDateString("vi-VN", {
 
             <!-- Back Link -->
             <footer class="article-footer">
-                <a href="/bai-viet" class="btn btn-ghost">
+                <a href={u("/bai-viet")} class="btn btn-ghost">
                     ← Xem thêm bài viết
                 </a>
             </footer>

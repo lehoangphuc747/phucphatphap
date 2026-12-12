@@ -1,14 +1,17 @@
 ---
+import { u } from "../../lib/url";
 // Ghi lịch sử đọc cho các trang chi tiết (bai-viet | sach | chuong | media).
 // Không render gì; chỉ chạy script ở client.
 ---
 
 <script>
   import { addReadEntry, storeReady } from "../../lib/storage";
+  const B = import.meta.env.PUBLIC_BASE_PATH ?? "";
+  const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
   await storeReady();
 
-  const m = location.pathname.match(/^\/(bai-viet|sach|chuong|media)\/(.+)$/);
+  const m = location.pathname.match(new RegExp("^" + esc(B) + "/(bai-viet|sach|chuong|media)/(.+)$"));
   if (m) {
     const ty = m[1];
     const started = Date.now();
@@ -39,7 +42,7 @@
       tick();
       clearInterval(timer);
       addReadEntry({
-        p: location.pathname,
+        p: B === "" ? location.pathname : location.pathname.slice(B.length),
         ty,
         ti: document.title.replace(/\s*\|\s*Phúc Phật Pháp\s*$/, ""),
         st: new Date(started).toISOString(),

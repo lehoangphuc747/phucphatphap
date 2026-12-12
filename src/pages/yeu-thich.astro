@@ -1,4 +1,5 @@
 ---
+import { u } from "../lib/url";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 export const prerender = true; // GH Pages: build tĩnh
@@ -27,9 +28,9 @@ export const prerender = true; // GH Pages: build tĩnh
         <h2>Chưa có nội dung yêu thích</h2>
         <p>Thêm bài viết, sách hoặc pháp thoại vào danh sách yêu thích từ trang chi tiết.</p>
         <div class="empty-actions">
-          <a href="/bai-viet" class="btn btn-primary">Bài Viết</a>
-          <a href="/sach" class="btn btn-secondary">Sách</a>
-          <a href="/media" class="btn btn-secondary">Pháp Thoại</a>
+          <a href={u("/bai-viet")} class="btn btn-primary">Bài Viết</a>
+          <a href={u("/sach")} class="btn btn-secondary">Sách</a>
+          <a href={u("/media")} class="btn btn-secondary">Pháp Thoại</a>
         </div>
       </div>
     </div>
@@ -318,7 +319,7 @@ export const prerender = true; // GH Pages: build tĩnh
     const slugs = getBookmarks("favorite");
     if (!slugs.length) { emptyEl.style.display = ""; return; }
 
-    const indexRes = await fetch("/content-data.json");
+    const indexRes = await fetch(u("/content-data.json"));
     const searchIndex: Array<{
       slug: string; title: string; description: string;
       cover: string | null; date: string | null;

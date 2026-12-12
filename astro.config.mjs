@@ -14,6 +14,8 @@ export default defineConfig({
   }),
   integrations: [mdx()],
   build: {
+    // ponytail: base ở ngưỡng cuối quá trình build, không dùng config base
+    // để tránh Astro sinh thư mục dist/phucphatphap/ làm lệch artifact.
     inlineStylesheets: 'auto',
   },
 });

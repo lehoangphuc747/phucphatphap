@@ -1,4 +1,5 @@
 ---
+import { u } from "../../lib/url";
 import { getCollection, getEntry } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import FloatingActions from "../../components/common/FloatingActions.astro";
@@ -38,8 +39,8 @@ const nextChapter = currentIndex < allChapters.length - 1 ? allChapters[currentI
 <BaseLayout title={`${title} - ${book.data.title}`}>
     <div class="reader-container container">
         <nav class="breadcrumb">
-            <a href="/sach">Sách</a> &rsaquo;
-            <a href={`/sach/${book.slug}`}>{book.data.title}</a> &rsaquo;
+            <a href={u("/sach")}>Sách</a> &rsaquo;
+            <a href={u(`/sach/${book.slug}`)}>{book.data.title}</a> &rsaquo;
             <span class="current">{title}</span>
         </nav>
 
@@ -57,7 +58,7 @@ const nextChapter = currentIndex < allChapters.length - 1 ? allChapters[currentI
             <div class="chapter-nav">
                 {
                     prevChapter ? (
-                        <a href={`/chuong/${prevChapter.slug}`} class="nav-btn prev-btn">
+                        <a href={u(`/chuong/${prevChapter.slug}`)} class="nav-btn prev-btn">
                             <span class="nav-arrow">&larr;</span>
                             <div class="nav-text-wrapper">
                                 <span class="nav-label">Chương trước</span>
@@ -75,14 +76,14 @@ const nextChapter = currentIndex < allChapters.length - 1 ? allChapters[currentI
                     )
                 }
 
-                <a href={`/sach/${book.slug}`} class="nav-btn toc-btn" title="Về Mục Lục">
+                <a href={u(`/sach/${book.slug}`)} class="nav-btn toc-btn" title="Về Mục Lục">
                     <span class="toc-icon">🪷</span>
                     <span class="nav-label">Mục lục</span>
                 </a>
 
                 {
                     nextChapter ? (
-                        <a href={`/chuong/${nextChapter.slug}`} class="nav-btn next-btn">
+                        <a href={u(`/chuong/${nextChapter.slug}`)} class="nav-btn next-btn">
                             <div class="nav-text-wrapper text-right">
                                 <span class="nav-label">Chương tiếp</span>
                                 <span class="nav-title" title={nextChapter.data.title}>{nextChapter.data.title}</span>

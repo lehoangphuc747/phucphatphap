@@ -27,6 +27,8 @@ jobs:
       - run: npm run build
         env:
           BUILD_TARGET: gh-pages
+      - name: Cộng tiền tố /phucphatphap cho GitHub Pages
+        run: node scripts/fix-base-path.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
