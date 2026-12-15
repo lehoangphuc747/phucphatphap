@@ -27,7 +27,7 @@ const { slug } = Astro.props;
 
     @media (max-width: 640px) {
         .floating-actions-container {
-            bottom: calc(var(--spacing-md) + 48px);
+            bottom: calc(64px + var(--spacing-md) + 48px); /* above scroll button + bottom nav */
             right: var(--spacing-md);
             gap: var(--spacing-xs);
         }

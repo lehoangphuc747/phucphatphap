@@ -196,7 +196,7 @@ const links = [
         border-radius: 1px;
     }
 
-    /* Mobile Responsive */
+    /* Mobile Responsive: logo pill on top, nav bar at bottom (5 tabs fit 390px) */
     @media (max-width: 640px) {
         .nav-island-wrap {
             top: 12px;
@@ -204,56 +204,76 @@ const links = [
 
         .nav-island {
             width: auto;
-            justify-content: space-between;
+            justify-content: center;
             flex-wrap: nowrap;
+            /* backdrop-filter on the pill would make it the containing block of
+               the position:fixed .nav-links child (bar ends up inside the pill) */
+            background: rgba(250, 248, 243, 0.92);
+            -webkit-backdrop-filter: none;
+            backdrop-filter: none;
         }
-
-        .menu-toggle {
-            display: block;
-        }
-
-        .nav-links {
-            display: none;
-            position: absolute;
-            top: calc(100% + 8px);
-            left: 0;
-            right: 0;
-            flex-direction: column;
-            gap: 0;
-            border-radius: var(--radius-xl);
-            padding: var(--spacing-sm);
-            margin: 0;
-
-            /* same glass as island */
-                        background: rgba(250, 248, 243, 0.9);
-                        -webkit-backdrop-filter: blur(18px) saturate(160%);
-                        backdrop-filter: blur(18px) saturate(160%);
-                        border: 1px solid rgba(255, 255, 255, 0.55);
-                    }
 
         @media (prefers-color-scheme: dark) {
-            .nav-links {
-                background: rgba(34, 32, 30, 0.88);
-                border: 1px solid rgba(255, 255, 255, 0.09);
+            .nav-island {
+                background: rgba(34, 32, 30, 0.92);
             }
         }
 
-        .nav-links.open {
-            display: flex;
+        .menu-toggle {
+            display: none;
         }
 
-        .nav-links a {
-            display: block;
-            padding: var(--spacing-md);
-            border-radius: var(--radius-md);
+        .nav-links {
+            display: flex;
+            position: fixed;
+            top: auto;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            flex-direction: row;
+            align-items: stretch;
+            justify-content: space-around;
+            gap: 0;
+            border-radius: 0;
+            padding: 4px 4px calc(4px + env(safe-area-inset-bottom));
+            margin: 0;
+
+            /* same glass as island */
+            background: rgba(250, 248, 243, 0.9);
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
+            backdrop-filter: blur(18px) saturate(160%);
+            border: none;
+            border-top: 1px solid rgba(0, 0, 0, 0.08);
+            z-index: 100;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .nav-links {
+                background: rgba(34, 32, 30, 0.9);
+                border-top: 1px solid rgba(255, 255, 255, 0.09);
+            }
         }
 
         .nav-links li {
-            width: 100%;
+            width: auto;
+            flex: 1;
+            min-width: 0;
         }
 
-        .nav-links li + li a {
-            border-top: 1px solid var(--color-border-light);
+        .nav-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: 4px 2px;
+            border-radius: var(--radius-md);
+            font-size: 11px;
+            line-height: 1.2;
+            text-align: center;
+        }
+
+        .nav-links a.active::after {
+            bottom: 0;
         }
     }
 </style>

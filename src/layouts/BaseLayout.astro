@@ -60,4 +60,11 @@ const { title, description = "Lưu trữ tài liệu Phật học - Phúc Phật
             flex: 1;
             padding-top: 84px;
         }
+
+    /* Bottom nav bar on mobile (Header.astro) — keep content above it */
+    @media (max-width: 640px) {
+        .site-main {
+            padding-bottom: 68px;
+        }
+    }
 </style>
